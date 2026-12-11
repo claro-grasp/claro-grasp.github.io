@@ -132,7 +132,7 @@ var SCENES = [
             Robots that follow natural-language instructions unlock a wide range of autonomous applications in households, warehouses, and labs. Real-world environments are diverse and often heavily cluttered, requiring robots to plan over multiple steps, act, and replan as they work toward a goal. We present <b>CLARO (CLutter-Aware Robot Orchestrator)</b>, <b>a VLM agent that orchestrates a set of perception and manipulation skills</b>: open-vocabulary object detection, segmentation, 6-DoF grasping, and <b>non-prehensile pushing</b> to locate and retrieve a language-specified target in clutter. CLARO maintains <b>a memory of its past actions</b> to support long-horizon execution, and emits manipulation targets (grasp poses/3D waypoints) allowing <b>transfer across robot arms without task-specific training</b>.
           </p>
           <p>
-            We evaluate CLARO against a range of methods on a dynamic simulation environment and standard image-based benchmarks, demonstrating strong generalization across object classes, lighting, and clutter levels. CLARO attains <b>an average success rate of 89.1%</b>, <b>a relative improvement of over 16%</b> on the strongest competing method in high cluttered scenes. We further analyze performance along grounding and grasping axes to characterize where each method succeeds and fails. Finally, we deploy CLARO on a robot arm across diverse cluttered scenes, achieving <b>a success rate of 88.8%</b>, and demonstrating strong sim2real generalizability.
+            We evaluate CLARO against a range of methods on a dynamic simulation environment and standard image-based benchmarks, demonstrating strong generalization across object classes, lighting, and clutter levels. CLARO attains <b>an average success rate of 89.1%</b>, <b>a relative improvement of over 16%</b> on the strongest competing method in high-clutter scenes. We further analyze performance along grounding and grasping axes to characterize where each method succeeds and fails. Finally, we deploy CLARO on a robot arm across diverse cluttered scenes, achieving <b>a success rate of 88.8%</b>, and demonstrating strong sim2real generalizability.
           </p>
         </div>
         <img class="figure-img mt-4" src="static/images/claro_loop.gif" alt="CLARO closes the loop at the tool level">
@@ -226,17 +226,17 @@ var SCENES = [
     <div class="table-container">
       <table class="table is-narrow is-hoverable is-fullwidth">
         <thead>
-          <tr><th rowspan="2">Method</th><th colspan="2">Task SR (%) &uarr;</th><th colspan="2">Action Steps &darr;</th></tr>
-          <tr><th>Low</th><th>High</th><th>Low</th><th>High</th></tr>
+          <tr><th rowspan="2">Method</th><th colspan="2">Task SR (%) &uarr;</th><th colspan="2">Grasps</th><th colspan="2">Pushes</th></tr>
+          <tr><th>Low</th><th>High</th><th>Low</th><th>High</th><th>Low</th><th>High</th></tr>
         </thead>
         <tbody>
-          <tr><td>OWG</td><td>67.5 &plusmn; 35.4</td><td>22.5 &plusmn; 32.8</td><td>3.4 &plusmn; 1.2</td><td><u>4.6 &plusmn; 0.9</u></td></tr>
-          <tr><td>ThinkGrasp</td><td><u>70.0 &plusmn; 33.8</u></td><td><u>50.0 &plusmn; 35.5</u></td><td><b>3.2 &plusmn; 1.3</b></td><td><b>4.3 &plusmn; 1.1</b></td></tr>
-          <tr class="ours"><td><b>CLARO (ours)</b></td><td><b>97.5 &plusmn; 7.1</b></td><td><b>80.0 &plusmn; 23.9</b></td><td><u>3.3 &plusmn; 1.1</u></td><td>5.4 &plusmn; 1.8</td></tr>
+          <tr><td>OWG</td><td>67.5 &plusmn; 35.4</td><td>22.5 &plusmn; 32.8</td><td>3.4</td><td>4.6</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr><td>ThinkGrasp</td><td><u>70.0 &plusmn; 33.8</u></td><td><u>50.0 &plusmn; 35.5</u></td><td>3.2</td><td>4.3</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr class="ours"><td><b>CLARO (ours)</b></td><td><b>97.5 &plusmn; 7.1</b></td><td><b>80.0 &plusmn; 23.9</b></td><td>2.4</td><td>3.4</td><td>1.3</td><td>2.0</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="caption">Task success rate (%) with 95% confidence intervals, and actions per episode. Bold: best. Underline: second best.</p>
+    <p class="caption">Task success rate (%) is the mean &plusmn; standard deviation over the 8 scenes at each clutter level. Grasps and pushes are means per trial; the baselines cannot push. CLARO&rsquo;s total actions (grasps + pushes) are 3.7 in low clutter and 5.4 in high clutter. Bold: best. Underline: second best.</p>
 
   </div>
 </section>
@@ -330,14 +330,14 @@ var SCENES = [
           <tr><td class="ev">w/o push tool</td><td>77.4</td><td>60.0</td><td>6.6</td><td>7.5</td></tr>
           <tr><td class="ev">w/o long-term memory</td><td>71.2</td><td>52.9</td><td><b>1.9</b></td><td><b>3.8</b></td></tr>
           <tr><td>w/o closed-loop replanning</td><td>74.9</td><td>56.6</td><td>3.1</td><td>4.1</td></tr>
-          <tr><td>w/o VLM-based planning</td><td>62.5</td><td>54.8</td><td>5.4</td><td>6.2</td></tr>
+          <tr><td>fixed tool sequence</td><td>62.5</td><td>54.8</td><td>5.4</td><td>6.2</td></tr>
           <tr><td>GraspNet as grasper</td><td>82.1</td><td>80.9</td><td>4.5</td><td>5.0</td></tr>
           <tr><td>GPT 5.4 as planner</td><td>83.8</td><td>78.2</td><td>3.3</td><td>5.2</td></tr>
           <tr><td>Qwen3.5-397B-A17B as planner</td><td>86.0</td><td>85.2</td><td>4.3</td><td>7.0</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="caption">Task success rate (%). "w/o VLM-based planning" replaces the planner with a fixed survey &rarr; locate &rarr; grasp/push sequence.</p>
+    <p class="caption">Task success rate (%). "Fixed tool sequence" replaces the planner&rsquo;s choice of tools with a hard-coded survey &rarr; locate &rarr; grasp/push loop, where the VLM only chooses between grasp and push.</p>
     <h3 class="title is-4 mt-5 mb-3">Key findings</h3>
     <div class="columns is-multiline">
       <div class="column is-one-third-tablet">
@@ -388,14 +388,12 @@ var SCENES = [
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title">BibTeX</h2>
-        <pre><code id="bibtex">@article{kim2026claro,
-      title={CLARO: Clutter Aware Robot Orchestrator for Open-Vocabulary Grasping using VLM Agents}, 
-      author={Sungsu Kim and Vineet Bhat and Prashanth Krishnamurthy and Ramesh Karri and Farshad Khorrami},
-      year={2026},
-      eprint={2610.24016},
-      archivePrefix={arXiv},
-      primaryClass={cs.RO},
-      url={https://arxiv.org/abs/2610.24016}, 
+        <pre><code id="bibtex">@inproceedings{kim2027claro,
+  title     = {{CLARO}: Clutter Aware Robot Orchestrator for Open-Vocabulary Grasping using {VLM} Agents},
+  author    = {Kim, Sungsu and Bhat, Vineet and Krishnamurthy, Prashanth and
+               Karri, Ramesh and Khorrami, Farshad},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
 }</code></pre>
   </div>
 </section>
@@ -627,11 +625,11 @@ var REAL_EPISODES = [
 })();
 
 /* ===================================================================
-   Paper links and citation. Set CODE_URL when the code is public.
-   Until then, the Code button stays on this page.
+   Paper and code links. If CODE_URL is empty, the Code button stays
+   on this page.
    =================================================================== */
 var ARXIV_ID = "2610.24016";
-var CODE_URL = "";
+var CODE_URL = "https://github.com/vineet2104/CLARO";
 (function () {
   function set(id, url) {
     var a = document.getElementById(id);
